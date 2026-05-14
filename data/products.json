@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "name": "Elite Wireless Headphones",
+    "brand": "Sonic",
+    "category": "Electronics",
+    "price": 299.99,
+    "oldPrice": 399.99,
+    "rating": 4.8,
+    "stock": 15,
+    "description": "Experience crystal clear sound with our flagship wireless headphones. Features active noise cancellation and 40-hour battery life.",
+    "images": [
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800",
+      "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800"
+    ],
+    "featured": true,
+    "colors": ["Black", "Silver", "Midnight Blue"],
+    "sizes": []
+  },
+  {
+    "id": 2,
+    "name": "Premium Leather Sneakers",
+    "brand": "Vanguard",
+    "category": "Fashion",
+    "price": 129.50,
+    "oldPrice": 150.00,
+    "rating": 4.5,
+    "stock": 50,
+    "description": "Handcrafted leather sneakers designed for both comfort and style. Perfect for any casual occasion.",
+    "images": [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800",
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800"
+    ],
+    "featured": true,
+    "colors": ["Red", "White", "Black"],
+    "sizes": ["7", "8", "9", "10", "11"]
+  },
+  {
+    "id": 3,
+    "name": "Minimalist Smart Watch",
+    "brand": "Horizon",
+    "category": "Electronics",
+    "price": 199.00,
+    "oldPrice": 249.00,
+    "rating": 4.7,
+    "stock": 25,
+    "description": "Stay connected with style. The Horizon Smart Watch tracks your fitness, health, and notifications seamlessly.",
+    "images": [
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800",
+      "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=800"
+    ],
+    "featured": false,
+    "colors": ["Rose Gold", "Space Gray", "Silver"],
+    "sizes": ["Small", "Large"]
+  },
+  {
+    "id": 4,
+    "name": "Classic Cotton Hoodie",
+    "brand": "Urban",
+    "category": "Fashion",
+    "price": 59.99,
+    "oldPrice": 75.00,
+    "rating": 4.6,
+    "stock": 100,
+    "description": "Ultra-soft cotton hoodie with a modern fit. Essential for your daily wardrobe.",
+    "images": [
+      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800",
+      "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800"
+    ],
+    "featured": true,
+    "colors": ["Gray", "Navy", "Black"],
+    "sizes": ["S", "M", "L", "XL"]
+  },
+  {
+    "id": 5,
+    "name": "Ergonomic Office Chair",
+    "brand": "ComfortPlus",
+    "category": "Home & Living",
+    "price": 450.00,
+    "oldPrice": 599.00,
+    "rating": 4.9,
+    "stock": 10,
+    "description": "Work in comfort with our top-rated ergonomic chair. Fully adjustable lumbar support and breathable mesh.",
+    "images": [
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800"
+    ],
+    "featured": false,
+    "colors": ["Black", "White"],
+    "sizes": []
+  },
+  {
+    "id": 6,
+    "name": "Zen Titanium Timepiece",
+    "brand": "Atelier",
+    "category": "Accessories",
+    "price": 1250.00,
+    "oldPrice": 1500.00,
+    "rating": 5.0,
+    "stock": 5,
+    "description": "A masterpiece of minimalist engineering. Carved from aerospace-grade titanium with a sapphire crystal face.",
+    "images": [
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"
+    ],
+    "featured": true,
+    "colors": ["Raw Titanium", "Stealth Black"],
+    "sizes": ["40mm", "42mm"]
+  },
+  {
+    "id": 7,
+    "name": "Monolith Aluminum Speaker",
+    "brand": "Sonic",
+    "category": "Electronics",
+    "price": 450.00,
+    "oldPrice": 550.00,
+    "rating": 4.9,
+    "stock": 12,
+    "description": "Pure acoustic power housed in a single block of bead-blasted aluminum. 360-degree high-fidelity sound.",
+    "images": [
+      "https://images.unsplash.com/photo-1589003077984-894e133dabab?w=800"
+    ],
+    "featured": true,
+    "colors": ["Silver", "Slate"],
+    "sizes": []
+  },
+  {
+    "id": 8,
+    "name": "Atelier Silk Robe",
+    "brand": "Vanguard",
+    "category": "Fashion",
+    "price": 320.00,
+    "oldPrice": 400.00,
+    "rating": 4.9,
+    "stock": 8,
+    "description": "Hand-loomed mulberry silk with a tailored boutique fit. The ultimate in private luxury.",
+    "images": [
+      "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800"
+    ],
+    "featured": true,
+    "colors": ["Ivory", "Midnight"],
+    "sizes": ["S", "M", "L"]
+  }
+]

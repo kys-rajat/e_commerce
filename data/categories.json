@@ -1,0 +1,6 @@
+[
+  { "id": 1, "name": "Electronics", "icon": "bi-laptop", "slug": "electronics" },
+  { "id": 2, "name": "Fashion", "icon": "bi-bag-check", "slug": "fashion" },
+  { "id": 3, "name": "Home & Living", "icon": "bi-house", "slug": "home-living" },
+  { "id": 4, "name": "Beauty", "icon": "bi-stars", "slug": "beauty" }
+]

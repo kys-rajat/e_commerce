@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVOLVE | Premium E-Commerce Experience</title>
+    <meta name="description" content="Discover premium products at EVOLVE. Modern, responsive, and production-level e-commerce platform.">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- Loader Placeholder -->
+    <div id="loader-placeholder"></div>
+
+    <!-- Header Placeholder -->
+    <header id="header-placeholder" class="header"></header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" style="height: 100vh; position: relative; overflow: hidden;">
+            <div class="container" style="height: 100%; display: flex; align-items: center; justify-content: center; text-align: center;">
+                <div class="hero-content" style="z-index: 2;">
+                    <p style="font-size: 14px; text-transform: uppercase; letter-spacing: 5px; margin-bottom: 20px; color: var(--gray-text);" class="animate-fade-up">Spring / Summer 2026</p>
+                    <h1 style="font-size: 80px; margin-bottom: 40px; font-style: italic;" class="animate-fade-up">The Art of Living</h1>
+                    <a href="products.html" class="btn btn-primary animate-fade-up" style="animation-delay: 0.3s">Explore Collection</a>
+                </div>
+            </div>
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600') center/cover; opacity: 0.3; z-index: 1;"></div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="section categories-section" style="padding-top: 60px;">
+            <div class="container">
+                <div class="section-header" style="text-align: center; margin-bottom: 60px;">
+                    <h2 class="section-title" style="font-size: 32px; letter-spacing: 2px;">The Collections</h2>
+                </div>
+                <div class="category-grid-premium" style="display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: 400px 400px; gap: 20px;">
+                    <!-- Category 1: Electronics (Large) -->
+                    <a href="products.html?category=electronics" class="cat-tile animate-fade-in" style="grid-row: span 2; background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800');">
+                        <div class="cat-overlay">
+                            <h3>Modern Tech</h3>
+                            <span>Explore Collection</span>
+                        </div>
+                    </a>
+                    <!-- Category 2: Fashion -->
+                    <a href="products.html?category=fashion" class="cat-tile animate-fade-in" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800');">
+                        <div class="cat-overlay">
+                            <h3>High Fashion</h3>
+                            <span>Explore Collection</span>
+                        </div>
+                    </a>
+                    <!-- Category 3: Home & Living -->
+                    <a href="products.html?category=home-living" class="cat-tile animate-fade-in" style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800');">
+                        <div class="cat-overlay">
+                            <h3>Home & Living</h3>
+                            <span>Explore Collection</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section class="section featured-section" style="background: linear-gradient(180deg, #FFFFFF 0%, #F9F7F2 100%);">
+            <div class="container">
+                <div class="section-header text-center" style="margin-bottom: 80px; text-align: center;">
+                    <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 3px; color: var(--accent-color); font-weight: 600; display: block; margin-bottom: 15px;" class="animate-fade-up">Curated for You</span>
+                    <h2 class="section-title" style="font-size: 42px; margin-bottom: 20px;" class="animate-fade-up">Featured Creations</h2>
+                    <p class="section-subtitle" style="font-size: 16px; color: var(--gray-text); max-width: 600px; margin: 0 auto;" class="animate-fade-up">Explore our latest selection of premium electronics and fashion, handpicked for your modern lifestyle.</p>
+                </div>
+                <div id="featured-products" class="product-grid">
+                    <!-- Products will be injected by products.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Flash Sale Section -->
+        <section class="section promo-section" style="background: var(--primary-color); color: white;">
+            <div class="container">
+                <div class="flex justify-between align-center flash-sale-container">
+                    <div class="promo-content">
+                        <span class="badge" style="background: var(--secondary-color); margin-bottom: 15px;">Flash Sale</span>
+                        <h2 style="font-size: 36px; margin-bottom: 20px;">Premium Tech & Fashion<br>Up to 60% OFF</h2>
+                        <div class="countdown flex gap-20" id="countdown">
+                            <!-- Countdown will be injected by app.js -->
+                            <div class="countdown-item">
+                                <span class="days">00</span>
+                                <p>Days</p>
+                            </div>
+                            <div class="countdown-item">
+                                <span class="hours">00</span>
+                                <p>Hours</p>
+                            </div>
+                            <div class="countdown-item">
+                                <span class="minutes">00</span>
+                                <p>Mins</p>
+                            </div>
+                            <div class="countdown-item">
+                                <span class="seconds">00</span>
+                                <p>Secs</p>
+                            </div>
+                        </div>
+                        <a href="products.html" class="btn btn-secondary" style="margin-top: 30px;">Grab the Deal</a>
+                    </div>
+                    <div class="promo-image">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Flash Sale" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section testimonials-section">
+            <div class="container">
+                <div class="section-header text-center" style="margin-bottom: 50px; text-align: center;">
+                    <h2 class="section-title">What Our Customers Say</h2>
+                </div>
+                <div class="testimonial-slider">
+                    <div class="testimonial-card glass-card" style="padding: 40px; text-align: center; max-width: 800px; margin: 0 auto;">
+                        <div class="stars" style="color: #ffc107; margin-bottom: 20px;">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p style="font-size: 18px; font-style: italic; margin-bottom: 25px;">"The quality of the products is unmatched. The shopping experience was smooth, and the delivery was incredibly fast. Highly recommended!"</p>
+                        <h4 style="margin-bottom: 5px;">Sarah Johnson</h4>
+                        <p style="color: var(--gray-text); font-size: 14px;">Verified Customer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- JS Files -->
+    <script src="js/app.js"></script>
+    <script src="js/slider.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+</body>
+</html>

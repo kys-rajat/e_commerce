@@ -1,0 +1,140 @@
+/* Zen Archive: Light Editorial Styles */
+.about-page-zen {
+    background: #fdfcfb;
+    color: var(--primary-color);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Paper Texture Overlay */
+.about-page-zen::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/p6.png'); /* Subtle paper grain */
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* Zen Hero */
+.zen-hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.zen-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(60px, 12vw, 160px);
+    font-weight: 400;
+    letter-spacing: -2px;
+    margin: 0;
+    animation: inkSoak 2.5s ease-out;
+}
+
+@keyframes inkSoak {
+    0% { filter: blur(20px); opacity: 0; transform: scale(1.1); }
+    100% { filter: blur(0); opacity: 1; transform: scale(1); }
+}
+
+/* Asymmetrical Grid */
+.zen-section {
+    padding: 150px 0;
+}
+
+.zen-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 200px;
+}
+
+.zen-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.zen-row.reverse {
+    direction: rtl;
+}
+
+.zen-row.reverse .zen-text-block {
+    direction: ltr;
+}
+
+.zen-image-wrap {
+    position: relative;
+    padding: 40px;
+}
+
+.zen-image-wrap::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--gray-bg);
+    z-index: -1;
+    transform: scale(0.9) rotate(-2deg);
+    opacity: 0.5;
+}
+
+.zen-image {
+    width: 100%;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.08);
+    transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.zen-row:hover .zen-image {
+    transform: translateY(-15px) scale(1.02);
+}
+
+.zen-text-block {
+    padding: 40px;
+}
+
+.zen-chapter {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: var(--accent-color);
+    margin-bottom: 25px;
+}
+
+.zen-text-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 54px;
+    margin-bottom: 30px;
+    line-height: 1.1;
+}
+
+.zen-text-block p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #666;
+    max-width: 450px;
+}
+
+/* Floating Quotes */
+.zen-quote {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 32px;
+    color: var(--primary-color);
+    opacity: 0.15;
+    white-space: nowrap;
+}
+
+@media (max-width: 992px) {
+    .zen-row { grid-template-columns: 1fr; gap: 40px; }
+    .zen-hero h1 { font-size: 80px; }
+}
+
+@media (max-width: 992px) {
+    .editorial-grid { grid-template-columns: 1fr; gap: 40px; }
+    .story-section { padding: 80px 0; }
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | EVOLVE</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body class="profile-page">
+    <div id="loader-placeholder"></div>
+    <header id="header-placeholder" class="header"></header>
+
+    <main class="container section">
+        <div class="dashboard-layout animate-fade-in">
+            <!-- Sidebar: Identity Card -->
+            <aside class="identity-card animate-fade-up">
+                <div class="avatar-upload-wrap">
+                    <img src="https://ui-avatars.com/api/?name=User&background=6c63ff&color=fff" id="profile-img-preview" class="profile-avatar" alt="Avatar">
+                    <label for="avatar-input" class="avatar-overlay">
+                        <i class="bi bi-camera"></i>
+                    </label>
+                    <input type="file" id="avatar-input" accept="image/*" onchange="previewImage(event)">
+                </div>
+                
+                <h3 id="profile-name-display">Boutique Member</h3>
+                <p id="profile-email-display">member@evolve.com</p>
+
+                <div class="member-stats">
+                    <div class="stat-box">
+                        <span id="stat-orders">0</span>
+                        <label>Orders</label>
+                    </div>
+                    <div class="stat-box">
+                        <span id="stat-wishlist">0</span>
+                        <label>Hearts</label>
+                    </div>
+                </div>
+
+                <ul class="dashboard-nav">
+                    <li><a href="profile.html" class="active"><i class="bi bi-person"></i> Information</a></li>
+                    <li><a href="orders.html"><i class="bi bi-box-seam"></i> My Curations</a></li>
+                    <li><a href="wishlist.html"><i class="bi bi-heart"></i> Saved Items</a></li>
+                    <li style="margin-top: 20px;"><a href="#" onclick="logout()" style="color: #ff4d4d;"><i class="bi bi-box-arrow-right"></i> Sign Out</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content: Detail Suite -->
+            <div class="detail-suite animate-fade-up" style="animation-delay: 0.2s;">
+                <h2>Account Settings</h2>
+                <form class="boutique-form" onsubmit="updateProfile(event)">
+                    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 30px;">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="up-name" class="form-input" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="up-email" class="form-input" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" id="up-phone" class="form-input" placeholder="+1 (555) 000-0000">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Primary Atelier Address</label>
+                        <textarea id="up-address" class="form-input" style="height: 80px; resize: none;" placeholder="123 Luxury Lane, NYC..."></textarea>
+                    </div>
+
+                    <div style="margin-top: 40px;">
+                        <button type="submit" class="boutique-btn">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Populate fields
+            document.getElementById('profile-name-display').textContent = user.name;
+            document.getElementById('profile-email-display').textContent = user.email;
+            document.getElementById('up-name').value = user.name;
+            document.getElementById('up-email').value = user.email;
+            document.getElementById('up-phone').value = user.phone || '+1 (555) 888-2024';
+            document.getElementById('up-address').value = user.address || '7th Avenue Atelier, NYC 10019';
+            
+            // Load custom avatar if exists
+            if (user.avatar) {
+                document.getElementById('profile-img-preview').src = user.avatar;
+            } else {
+                document.getElementById('profile-img-preview').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=111&color=fff`;
+            }
+
+            // Sync stats with Boutique Demo Data fallback
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            
+            // If new user, give them some boutique-level starting stats
+            if (cart.length === 0) {
+                document.getElementById('stat-orders').textContent = '12'; // Demo orders
+            } else {
+                document.getElementById('stat-orders').textContent = cart.length;
+            }
+
+            if (wishlist.length === 0) {
+                document.getElementById('stat-wishlist').textContent = '24'; // Demo wishlist
+            } else {
+                document.getElementById('stat-wishlist').textContent = wishlist.length;
+            }
+        });
+
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const output = document.getElementById('profile-img-preview');
+                output.src = reader.result;
+                
+                // Save to localStorage immediately
+                const user = JSON.parse(localStorage.getItem('currentUser'));
+                user.avatar = reader.result;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                
+                // Update users list too
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                const updatedUsers = users.map(u => u.email === user.email ? {...u, avatar: reader.result} : u);
+                localStorage.setItem('users', JSON.stringify(updatedUsers));
+                
+                showToast('Identity visual updated.');
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        function updateProfile(e) {
+            e.preventDefault();
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            const newName = document.getElementById('up-name').value;
+            const newPhone = document.getElementById('up-phone').value;
+            const newAddress = document.getElementById('up-address').value;
+
+            user.name = newName;
+            user.phone = newPhone;
+            user.address = newAddress;
+            
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const updatedUsers = users.map(u => u.email === user.email ? {...u, name: newName, phone: newPhone, address: newAddress} : u);
+            localStorage.setItem('users', JSON.stringify(updatedUsers));
+
+            document.getElementById('profile-name-display').textContent = newName;
+            showToast('Boutique profile updated successfully.');
+        }
+    </script>
+</body>
+</html>
